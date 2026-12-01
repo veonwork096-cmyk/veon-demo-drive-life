@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/drive-life-logo.png";
+import Icon from "./Icon.astro";
+import { nav, phones } from "../data/client";
+---
+<header class="site-header" data-rec="R-UX-07">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="#top" aria-label="Drive Life — на початок сторінки">
+      <Image src={logo} alt="Drive Life" width={263} height={51} format="webp" quality={95} loading="eager" />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list">
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--accent site-nav__call" href={phones.main.href} data-rec="R-UX-02">
+        <Icon name="phone" />
+        <span>Подзвонити: <span class="nums">{phones.main.label}</span></span>
+      </a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__number nums" href={phones.main.href} data-rec="R-UX-02">{phones.main.label}</a>
+      <a class="btn btn--accent site-header__call" href={phones.main.href} data-rec="R-UX-02">
+        <Icon name="phone" />
+        <span class="site-header__call-text">Подзвонити</span>
+        <span class="site-header__call-short">Дзвінок</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+        <span class="menu-toggle__label">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>

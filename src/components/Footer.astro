@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/drive-life-logo.png";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { address, email, facebook, futureNote, phones, slogan } from "../data/client";
+const future = ["Заняття на авто", "Відновлення навичок", "Супровід на іспит", "Мотоцикл", "Ціни", "Корисна інформація", "Онлайн-запис", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Drive Life — на початок сторінки">
+        <Image src={logo} alt="Drive Life" width={263} height={51} format="webp" quality={95} />
+      </a>
+      <p class="site-footer__slogan">{slogan}</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Зв’язок</h2>
+      <ul class="site-footer__list">
+        <li><a class="nums" href={phones.main.href}>{phones.main.label}</a></li>
+        <li><a class="nums" href={phones.mobile.href}>{phones.mobile.label}</a></li>
+        <li><a class="nums" href={phones.city.href}>{phones.city.label}</a> <span class="site-footer__muted">міський</span></li>
+        <li><a href={email.href}>{email.label}</a></li>
+        <li><a class="site-footer__fb" href={facebook.href} rel="noopener" target="_blank" data-rec="R-UX-10"><Icon name="facebook" size={18} /><span>Facebook</span></a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Майданчик</h2>
+      <p class="site-footer__text">{address.label}<br /><span class="site-footer__muted">{address.note}</span></p>
+      <p class="site-footer__text"><a href={address.map} rel="noopener" target="_blank">Відкрити на карті</a></p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Розділи сайту</h2>
+      <ul class="site-footer__list site-footer__future">
+        {future.map((label) => <li><FutureLink note={futureNote}>{label}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© Drive Life, Львів</p>
+  </div>
+</footer>

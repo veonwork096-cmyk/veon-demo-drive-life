@@ -1,0 +1,10 @@
+---
+// Primary action of the page: a real tel: link. variant "on-accent" is the graphite button on the orange lane.
+import Icon from "./Icon.astro";
+interface Props { href: string; variant?: "accent" | "on-accent"; label?: string; class?: string; rec?: string; }
+const { href, variant = "accent", label = "Подзвонити", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, cls]} href={href} data-rec={rec}>
+  <Icon name="phone" />
+  <span><slot>{label}</slot></span>
+</a>

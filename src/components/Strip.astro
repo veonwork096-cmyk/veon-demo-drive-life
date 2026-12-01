@@ -1,0 +1,16 @@
+---
+// Signature: the instructor lane. One sticky panel; its first line follows the block in view (site.ts).
+import CallButton from "./CallButton.astro";
+import { phones, schedule, stripLines } from "../data/client";
+---
+<aside class="strip" aria-label="Інструктор на зв’язку" data-rec="R-UX-01,R-UX-02,G-R001,M-R001">
+  <div class="strip__panel">
+    <p class="strip__line" data-strip-line>{stripLines.hero}</p>
+    <a class="strip__phone nums" href={phones.main.href}>{phones.main.label}</a>
+    <CallButton href={phones.main.href} variant="on-accent" class="strip__btn" />
+    <p class="strip__second">
+      Або: <a class="nums" href={phones.mobile.href}>{phones.mobile.label}</a>
+    </p>
+    <p class="strip__note">{schedule}</p>
+  </div>
+</aside>

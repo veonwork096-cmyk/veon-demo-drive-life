@@ -1,0 +1,12 @@
+---
+// Phone and tablet: fixed call bar after the first screen, hidden while the orange contacts field is in view (site.ts).
+import Icon from "./Icon.astro";
+import { phones } from "../data/client";
+---
+<div class="callbar" data-callbar data-rec="R-UX-02,G-R001,M-R001">
+  <a class="callbar__link" href={phones.main.href}>
+    <Icon name="phone" />
+    <span>Подзвонити</span>
+    <span class="callbar__number nums">{phones.main.label}</span>
+  </a>
+</div>
